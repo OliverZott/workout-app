@@ -466,4 +466,7 @@ Lücken (>1.5×): {7}</value>
   <data name="settings_dark_mode" xml:space="preserve">
     <value>Dunkelmodus</value>
   </data>
+  <data name="overview" xml:space="preserve">
+    <value>Übersicht</value>
+  </data>
 </root>

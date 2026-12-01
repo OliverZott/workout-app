@@ -44,6 +44,13 @@
                 ImageSource="medication"
                 TapCommand="{Binding NavigateToMedicationCommand}"/>
 
+            <MainTile
+                Grid.Row="2"
+                Grid.Column="1"
+                TileText="{x:Static AppResources.overview}"
+                ImageSource="overview"
+                TapCommand="{Binding NavigateToOverviewCommand}"/>
+
         </Grid>
     </ScrollView>
 

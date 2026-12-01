@@ -72,6 +72,7 @@ public static class MauiProgram
         builder.Services.AddTransientWithShellRoute<ActivityInsertPage, ActivityInsertPageModel>(nameof(ActivityInsertPage));
         builder.Services.AddTransientWithShellRoute<MotionSensorPage, MotionSensorPageModel>(nameof(MotionSensorPage));
         builder.Services.AddTransientWithShellRoute<MedicationPage, MedicationPageModel>(nameof(MedicationPage));
+        builder.Services.AddTransientWithShellRoute<OverviewPage, OverviewPageModel>(nameof(OverviewPage));
 
         // Components, Services, Utils etc. can be registered here as needed
         builder.Services.AddTransient<DateTimePickerModel>();

@@ -466,4 +466,7 @@ Gaps (>1.5×): {7}</value>
   <data name="settings_dark_mode" xml:space="preserve">
     <value>Dark mode</value>
   </data>
+  <data name="overview" xml:space="preserve">
+    <value>Overview</value>
+  </data>
 </root>

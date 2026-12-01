@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/maui/global"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:sf="clr-namespace:Syncfusion.Maui.Toolkit.Charts;assembly=Syncfusion.Maui.Toolkit"
+             x:Class="workout_app.Pages.OverviewPage"
+             x:DataType="OverviewPageModel"
+             Title="{x:Static AppResources.overview}">
+
+    <!-- All three charts share From/To on an identically configured DateTimeAxis and use the same LabelExtent
+         on the y-axis, so their plot areas line up and the same date sits at the same x position.
+         The top two only make their date labels transparent: a hidden axis would change the layout. -->
+    <ContentPage.Resources>
+        <sf:ChartAxisLabelStyle x:Key="DateLabels" LabelFormat="dd.MM" FontSize="11"
+            TextColor="{AppThemeBinding Light={StaticResource Gray500}, Dark={StaticResource wa-dark-muted}}"/>
+        <sf:ChartAxisLabelStyle x:Key="HiddenDateLabels" LabelFormat="dd.MM" FontSize="11" TextColor="Transparent"/>
+    </ContentPage.Resources>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20,10" Spacing="10">
+
+            <DateRangeSelector
+                SelectedRange="{Binding SelectedRange}"
+                RangeSelectedCommand="{Binding SelectRangeCommand}"
+                FirstRangeText="{x:Static AppResources.range_week}"
+                SecondRangeText="{x:Static AppResources.range_month}"
+                ThirdRangeText="{x:Static AppResources.range_max}"
+                FirstRangeValue="Week"
+                SecondRangeValue="Month"
+                ThirdRangeValue="Max" />
+
+            <!-- Activity -->
+            <Border Padding="16,12">
+                <VerticalStackLayout Spacing="4">
+                    <Label Text="{x:Static AppResources.activity}" Style="{StaticResource WaSectionLabelStyle}"/>
+                    <sf:SfCartesianChart HeightRequest="75">
+                        <sf:SfCartesianChart.XAxes>
+                            <sf:DateTimeAxis
+                                Minimum="{Binding From}"
+                                Maximum="{Binding To}"
+                                Interval="{Binding Interval}"
+                                IntervalType="{Binding IntervalType}"
+                                PlotOffsetStart="16"
+                                PlotOffsetEnd="16"
+                                LabelStyle="{StaticResource HiddenDateLabels}"
+                                MajorGridLineStyle="{StaticResource WaChartGridLine}"
+                                AxisLineStyle="{StaticResource WaChartAxisLine}"
+                                MajorTickStyle="{StaticResource WaChartTicks}"/>
+                        </sf:SfCartesianChart.XAxes>
+                        <!-- Labels are transparent: the axis only reserves the same label width as the other charts -->
+                        <sf:SfCartesianChart.YAxes>
+                            <sf:NumericalAxis LabelExtent="40"
+                                Minimum="0" Maximum="1" Interval="1"
+                                ShowMajorGridLines="False"
+                                AxisLineStyle="{StaticResource WaChartAxisLine}"
+                                MajorTickStyle="{StaticResource WaChartTicks}">
+                                <sf:NumericalAxis.LabelStyle>
+                                    <sf:ChartAxisLabelStyle TextColor="Transparent"/>
+                                </sf:NumericalAxis.LabelStyle>
+                            </sf:NumericalAxis>
+                        </sf:SfCartesianChart.YAxes>
+                        <sf:ColumnSeries
+                            ItemsSource="{Binding ActiveDays}"
+                            XBindingPath="Timestamp"
+                            YBindingPath="Duration"
+                            Width="1"
+                            Fill="{StaticResource wa-color-activity1}"/>
+                    </sf:SfCartesianChart>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Weight -->
+            <Border Padding="16,12">
+                <VerticalStackLayout Spacing="4">
+                    <Label Text="{x:Static AppResources.weight}" Style="{StaticResource WaSectionLabelStyle}"/>
+                    <sf:SfCartesianChart HeightRequest="180">
+                        <sf:SfCartesianChart.XAxes>
+                            <sf:DateTimeAxis
+                                Minimum="{Binding From}"
+                                Maximum="{Binding To}"
+                                Interval="{Binding Interval}"
+                                IntervalType="{Binding IntervalType}"
+                                PlotOffsetStart="16"
+                                PlotOffsetEnd="16"
+                                LabelStyle="{StaticResource HiddenDateLabels}"
+                                MajorGridLineStyle="{StaticResource WaChartGridLine}"
+                                AxisLineStyle="{StaticResource WaChartAxisLine}"
+                                MajorTickStyle="{StaticResource WaChartTicks}"/>
+                        </sf:SfCartesianChart.XAxes>
+                        <sf:SfCartesianChart.YAxes>
+                            <sf:NumericalAxis LabelExtent="40"
+                                Minimum="{Binding MinWeightWithPadding}"
+                                Interval="1"
+                                Maximum="{Binding MaxWeightWithPadding}"
+                                LabelStyle="{StaticResource WaChartAxisLabels}"
+                                MajorGridLineStyle="{StaticResource WaChartGridLine}"
+                                AxisLineStyle="{StaticResource WaChartAxisLine}"
+                                MajorTickStyle="{StaticResource WaChartTicks}"/>
+                        </sf:SfCartesianChart.YAxes>
+                        <sf:LineSeries
+                            ItemsSource="{Binding Weights}"
+                            XBindingPath="Timestamp"
+                            YBindingPath="Weight"
+                            Fill="{AppThemeBinding Light=Grey, Dark={StaticResource wa-dark-accent}}"
+                            ShowMarkers="True">
+                            <sf:LineSeries.MarkerSettings>
+                                <sf:ChartMarkerSettings Width="5" Height="5"/>
+                            </sf:LineSeries.MarkerSettings>
+                        </sf:LineSeries>
+                    </sf:SfCartesianChart>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Blood pressure + pulse (only this one shows the dates, they apply to all three) -->
+            <Border Padding="16,12">
+                <VerticalStackLayout Spacing="4">
+                    <Label Text="{x:Static AppResources.bloodpressure}" Style="{StaticResource WaSectionLabelStyle}"/>
+                    <sf:SfCartesianChart HeightRequest="200">
+                        <sf:SfCartesianChart.Legend>
+                            <sf:ChartLegend Placement="Top" LabelStyle="{StaticResource WaChartLegendLabels}"/>
+                        </sf:SfCartesianChart.Legend>
+                        <sf:SfCartesianChart.XAxes>
+                            <sf:DateTimeAxis
+                                Minimum="{Binding From}"
+                                Maximum="{Binding To}"
+                                Interval="{Binding Interval}"
+                                IntervalType="{Binding IntervalType}"
+                                PlotOffsetStart="16"
+                                PlotOffsetEnd="16"
+                                LabelStyle="{StaticResource DateLabels}"
+                                MajorGridLineStyle="{StaticResource WaChartGridLine}"
+                                AxisLineStyle="{StaticResource WaChartAxisLine}"
+                                MajorTickStyle="{StaticResource WaChartTicks}"/>
+                        </sf:SfCartesianChart.XAxes>
+                        <sf:SfCartesianChart.YAxes>
+                            <sf:NumericalAxis LabelExtent="40"
+                                Minimum="{Binding MinBloodPressureWithPadding}"
+                                Interval="20"
+                                Maximum="{Binding MaxBloodPressureWithPadding}"
+                                LabelStyle="{StaticResource WaChartAxisLabels}"
+                                MajorGridLineStyle="{StaticResource WaChartGridLine}"
+                                AxisLineStyle="{StaticResource WaChartAxisLine}"
+                                MajorTickStyle="{StaticResource WaChartTicks}"/>
+                        </sf:SfCartesianChart.YAxes>
+                        <sf:LineSeries
+                            ItemsSource="{Binding BloodPressures}"
+                            XBindingPath="Timestamp"
+                            YBindingPath="Systolic"
+                            Fill="{StaticResource wa-color-systolic}"
+                            Label="{x:Static AppResources.systolic}"
+                            ShowMarkers="True">
+                            <sf:LineSeries.MarkerSettings>
+                                <sf:ChartMarkerSettings Width="5" Height="5"/>
+                            </sf:LineSeries.MarkerSettings>
+                        </sf:LineSeries>
+                        <sf:LineSeries
+                            ItemsSource="{Binding BloodPressures}"
+                            XBindingPath="Timestamp"
+                            YBindingPath="Diastolic"
+                            Fill="{StaticResource wa-color-diastolic}"
+                            Label="{x:Static AppResources.diastolic}"
+                            ShowMarkers="True">
+                            <sf:LineSeries.MarkerSettings>
+                                <sf:ChartMarkerSettings Width="5" Height="5"/>
+                            </sf:LineSeries.MarkerSettings>
+                        </sf:LineSeries>
+                        <sf:LineSeries
+                            ItemsSource="{Binding BloodPressures}"
+                            XBindingPath="Timestamp"
+                            YBindingPath="HeartRate"
+                            Fill="{StaticResource wa-color-heartrate-faded}"
+                            Label="{x:Static AppResources.heartrate}"
+                            ShowMarkers="True">
+                            <sf:LineSeries.MarkerSettings>
+                                <sf:ChartMarkerSettings Width="5" Height="5"/>
+                            </sf:LineSeries.MarkerSettings>
+                        </sf:LineSeries>
+                    </sf:SfCartesianChart>
+                </VerticalStackLayout>
+            </Border>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

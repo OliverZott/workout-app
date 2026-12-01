@@ -34,4 +34,10 @@ public partial class MainPageModel : ObservableObject
     {
         await Shell.Current.GoToAsync(nameof(Pages.MedicationPage));
     }
+
+    [RelayCommand]
+    public async Task NavigateToOverview()
+    {
+        await Shell.Current.GoToAsync(nameof(Pages.OverviewPage));
+    }
 }
