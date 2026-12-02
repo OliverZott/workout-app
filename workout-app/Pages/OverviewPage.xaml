@@ -21,11 +21,11 @@
             <DateRangeSelector
                 SelectedRange="{Binding SelectedRange}"
                 RangeSelectedCommand="{Binding SelectRangeCommand}"
-                FirstRangeText="{x:Static AppResources.range_week}"
-                SecondRangeText="{x:Static AppResources.range_month}"
+                FirstRangeText="{x:Static AppResources.range_month}"
+                SecondRangeText="{x:Static AppResources.range_half_year}"
                 ThirdRangeText="{x:Static AppResources.range_max}"
-                FirstRangeValue="Week"
-                SecondRangeValue="Month"
+                FirstRangeValue="Month"
+                SecondRangeValue="HalfYear"
                 ThirdRangeValue="Max" />
 
             <!-- Activity -->

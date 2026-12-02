@@ -5,7 +5,7 @@ namespace workout_app.Pages.Controls;
 public partial class DateRangeSelector : ContentView
 {
     public static readonly BindableProperty SelectedRangeProperty =
-       BindableProperty.Create(nameof(SelectedRange), typeof(RangeType), typeof(DateRangeSelector), RangeType.Week, BindingMode.TwoWay);
+       BindableProperty.Create(nameof(SelectedRange), typeof(RangeType), typeof(DateRangeSelector), RangeType.Week, BindingMode.TwoWay, propertyChanged: OnSelectionChanged);
 
     public static readonly BindableProperty RangeSelectedCommandProperty =
         BindableProperty.Create(nameof(RangeSelectedCommand), typeof(ICommand), typeof(DateRangeSelector));
@@ -20,13 +20,13 @@ public partial class DateRangeSelector : ContentView
         BindableProperty.Create(nameof(ThirdRangeText), typeof(string), typeof(DateRangeSelector), "Max");
 
     public static readonly BindableProperty FirstRangeValueProperty =
-        BindableProperty.Create(nameof(FirstRangeValue), typeof(string), typeof(DateRangeSelector), "Week");
+        BindableProperty.Create(nameof(FirstRangeValue), typeof(string), typeof(DateRangeSelector), "Week", propertyChanged: OnSelectionChanged);
 
     public static readonly BindableProperty SecondRangeValueProperty =
-        BindableProperty.Create(nameof(SecondRangeValue), typeof(string), typeof(DateRangeSelector), "Month");
+        BindableProperty.Create(nameof(SecondRangeValue), typeof(string), typeof(DateRangeSelector), "Month", propertyChanged: OnSelectionChanged);
 
     public static readonly BindableProperty ThirdRangeValueProperty =
-        BindableProperty.Create(nameof(ThirdRangeValue), typeof(string), typeof(DateRangeSelector), "Max");
+        BindableProperty.Create(nameof(ThirdRangeValue), typeof(string), typeof(DateRangeSelector), "Max", propertyChanged: OnSelectionChanged);
 
     public RangeType SelectedRange
     {
@@ -74,6 +74,19 @@ public partial class DateRangeSelector : ContentView
     {
         get => (string)GetValue(ThirdRangeValueProperty);
         set => SetValue(ThirdRangeValueProperty, value);
+    }
+
+    // Highlight the button whose value matches the selected range, so any range can sit in any slot
+    public bool IsFirstSelected => SelectedRange.ToString() == FirstRangeValue;
+    public bool IsSecondSelected => SelectedRange.ToString() == SecondRangeValue;
+    public bool IsThirdSelected => SelectedRange.ToString() == ThirdRangeValue;
+
+    private static void OnSelectionChanged(BindableObject bindable, object oldValue, object newValue)
+    {
+        var selector = (DateRangeSelector)bindable;
+        selector.OnPropertyChanged(nameof(IsFirstSelected));
+        selector.OnPropertyChanged(nameof(IsSecondSelected));
+        selector.OnPropertyChanged(nameof(IsThirdSelected));
     }
 
     public DateRangeSelector()

@@ -15,7 +15,7 @@
                 Command="{Binding RangeSelectedCommand}"
                 CommandParameter="{Binding FirstRangeValue}">
                 <Button.Triggers>
-                    <DataTrigger TargetType="Button" Binding="{Binding SelectedRange}" Value="{x:Static RangeType.Week}">
+                    <DataTrigger TargetType="Button" Binding="{Binding IsFirstSelected}" Value="True">
                         <Setter Property="BackgroundColor" Value="{AppThemeBinding Light={StaticResource wa-color-input}, Dark={StaticResource wa-dark-accent}}"/>
                         <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource wa-color-button}, Dark={StaticResource wa-dark-background}}"/>
                     </DataTrigger>
@@ -29,7 +29,7 @@
                 Command="{Binding RangeSelectedCommand}"
                 CommandParameter="{Binding SecondRangeValue}">
                 <Button.Triggers>
-                    <DataTrigger TargetType="Button" Binding="{Binding SelectedRange}" Value="{x:Static RangeType.Month}">
+                    <DataTrigger TargetType="Button" Binding="{Binding IsSecondSelected}" Value="True">
                         <Setter Property="BackgroundColor" Value="{AppThemeBinding Light={StaticResource wa-color-input}, Dark={StaticResource wa-dark-accent}}"/>
                         <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource wa-color-button}, Dark={StaticResource wa-dark-background}}"/>
                     </DataTrigger>
@@ -43,7 +43,7 @@
                 Command="{Binding RangeSelectedCommand}"
                 CommandParameter="{Binding ThirdRangeValue}">
                 <Button.Triggers>
-                    <DataTrigger TargetType="Button" Binding="{Binding SelectedRange}" Value="{x:Static RangeType.Max}">
+                    <DataTrigger TargetType="Button" Binding="{Binding IsThirdSelected}" Value="True">
                         <Setter Property="BackgroundColor" Value="{AppThemeBinding Light={StaticResource wa-color-input}, Dark={StaticResource wa-dark-accent}}"/>
                         <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource wa-color-button}, Dark={StaticResource wa-dark-background}}"/>
                     </DataTrigger>

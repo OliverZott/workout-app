@@ -662,6 +662,15 @@ namespace workout_app.Resources.Languages {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 6 Months.
+        /// </summary>
+        internal static string range_half_year {
+            get {
+                return ResourceManager.GetString("range_half_year", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Max.
         /// </summary>
         internal static string range_max {

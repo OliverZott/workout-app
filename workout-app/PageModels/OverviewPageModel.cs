@@ -10,7 +10,7 @@ public partial class OverviewPageModel : ObservableObject
     private readonly ILogger<OverviewPageModel> logger;
 
     [ObservableProperty]
-    private RangeType selectedRange = RangeType.Week;
+    private RangeType selectedRange = RangeType.Month;
 
     // Shared x-axis range, so the same date lines up in all three charts
     [ObservableProperty]
@@ -69,9 +69,10 @@ public partial class OverviewPageModel : ObservableObject
             var today = DateTime.Today;
             var from = SelectedRange switch
             {
-                RangeType.Week  => today.AddDays(-6),
-                RangeType.Month => today.AddMonths(-1).AddDays(1),
-                _               => DateTime.MinValue
+                RangeType.Month    => today.AddMonths(-1).AddDays(1),
+                // Starts on the 1st, so the monthly labels fall on the 1st
+                RangeType.HalfYear => new DateTime(today.Year, today.Month, 1).AddMonths(-5),
+                _                  => DateTime.MinValue
             };
             var to = today.AddDays(1);
 
@@ -97,17 +98,17 @@ public partial class OverviewPageModel : ObservableObject
             From = from;
             To = to;
 
-            // Grid line / label interval: daily for a week, weekly for a month, monthly (max ~8 labels) for max
-            if (SelectedRange == RangeType.Max)
+            // Grid line / label interval: weekly for a month, otherwise monthly (max ~8 labels)
+            if (SelectedRange == RangeType.Month)
+            {
+                IntervalType = DateTimeIntervalType.Days;
+                Interval = 7;
+            }
+            else
             {
                 var months = (to.Year - from.Year) * 12 + to.Month - from.Month;
                 IntervalType = DateTimeIntervalType.Months;
                 Interval = Math.Max(1, Math.Ceiling(months / 8.0));
-            }
-            else
-            {
-                IntervalType = DateTimeIntervalType.Days;
-                Interval = SelectedRange == RangeType.Week ? 1 : 7;
             }
 
             // Placed at noon so each column is centered within its day
