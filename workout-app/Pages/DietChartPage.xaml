@@ -1,29 +1,53 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/maui/global"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             xmlns:sf="clr-namespace:Syncfusion.Maui.Toolkit.Charts;assembly=Syncfusion.Maui.Toolkit"
+             xmlns:sfc="clr-namespace:Syncfusion.Maui.Toolkit.Calendar;assembly=Syncfusion.Maui.Toolkit"
              x:Class="workout_app.Pages.DietChartPage"
              x:Name="Page"
              x:DataType="DietChartPageModel"
              Title="{x:Static AppResources.diet}">
+
+    <!-- Calendar day cells: one template per rating, picked by the rating of the day -->
+    <ContentPage.Resources>
+        <DietCalendarCellTemplateSelector x:Key="DietCellSelector">
+            <DietCalendarCellTemplateSelector.OkTemplate>
+                <DataTemplate x:DataType="sfc:CalendarCellDetails">
+                    <Border Margin="3" Padding="0" Shadow="{x:Null}" BackgroundColor="{StaticResource wa-color-diet-ok}">
+                        <Label Text="{Binding Date.Day}" TextColor="{StaticResource wa-color-diet-text}" FontAttributes="Bold"
+                               HorizontalTextAlignment="Center" VerticalTextAlignment="Center"/>
+                    </Border>
+                </DataTemplate>
+            </DietCalendarCellTemplateSelector.OkTemplate>
+            <DietCalendarCellTemplateSelector.AverageTemplate>
+                <DataTemplate x:DataType="sfc:CalendarCellDetails">
+                    <Border Margin="3" Padding="0" Shadow="{x:Null}" BackgroundColor="{StaticResource wa-color-diet-average}">
+                        <Label Text="{Binding Date.Day}" TextColor="{StaticResource wa-color-diet-text}" FontAttributes="Bold"
+                               HorizontalTextAlignment="Center" VerticalTextAlignment="Center"/>
+                    </Border>
+                </DataTemplate>
+            </DietCalendarCellTemplateSelector.AverageTemplate>
+            <DietCalendarCellTemplateSelector.BadTemplate>
+                <DataTemplate x:DataType="sfc:CalendarCellDetails">
+                    <Border Margin="3" Padding="0" Shadow="{x:Null}" BackgroundColor="{StaticResource wa-color-diet-bad}">
+                        <Label Text="{Binding Date.Day}" TextColor="{StaticResource wa-color-diet-text}" FontAttributes="Bold"
+                               HorizontalTextAlignment="Center" VerticalTextAlignment="Center"/>
+                    </Border>
+                </DataTemplate>
+            </DietCalendarCellTemplateSelector.BadTemplate>
+            <DietCalendarCellTemplateSelector.EmptyTemplate>
+                <DataTemplate x:DataType="sfc:CalendarCellDetails">
+                    <Label Text="{Binding Date.Day}" HorizontalTextAlignment="Center" VerticalTextAlignment="Center"/>
+                </DataTemplate>
+            </DietCalendarCellTemplateSelector.EmptyTemplate>
+        </DietCalendarCellTemplateSelector>
+    </ContentPage.Resources>
 
     <CollectionView ItemsSource="{Binding VisibleEntries}">
 
         <CollectionView.Header>
             <VerticalStackLayout Padding="20,10" Spacing="10">
 
-                <!-- Time Range Selection -->
-                <DateRangeSelector
-                    SelectedRange="{Binding SelectedRange}"
-                    RangeSelectedCommand="{Binding SelectRangeCommand}"
-                    FirstRangeText="{x:Static AppResources.range_week}"
-                    SecondRangeText="{x:Static AppResources.range_month}"
-                    ThirdRangeText="{x:Static AppResources.range_half_year}"
-                    FirstRangeValue="Week"
-                    SecondRangeValue="Month"
-                    ThirdRangeValue="HalfYear"/>
-
-                <!-- Summary: number of days per rating -->
+                <!-- Summary: number of days per rating in the shown month -->
                 <Grid ColumnDefinitions="*, *, *" ColumnSpacing="10">
 
                     <Border>
@@ -49,63 +73,40 @@
 
                 </Grid>
 
-                <!-- Day strip: one column per rated day, colored by rating -->
-                <Border Padding="16,12" HeightRequest="170">
+                <!-- Calendar: swipe or use the arrows to change the month, tap a day to open its entry -->
+                <Border Padding="8">
+                    <sfc:SfCalendar
+                        x:Name="Calendar"
+                        HeightRequest="360"
+                        Background="Transparent"
+                        AllowViewNavigation="False"
+                        ShowTrailingAndLeadingDates="False"
+                        MaximumDate="{Binding Today}"
+                        SelectionBackground="Transparent"
+                        TodayHighlightBrush="{AppThemeBinding Light={StaticResource wa-color-button}, Dark={StaticResource wa-dark-accent}}"
+                        Tapped="OnCalendarTapped"
+                        ViewChanged="OnCalendarViewChanged">
 
-                    <sf:SfCartesianChart>
+                        <sfc:SfCalendar.HeaderView>
+                            <sfc:CalendarHeaderView
+                                Background="Transparent"
+                                TextStyle="{StaticResource WaCalendarHeaderText}"/>
+                        </sfc:SfCalendar.HeaderView>
 
-                        <sf:SfCartesianChart.Legend>
-                            <sf:ChartLegend Placement="Top" LabelStyle="{StaticResource WaChartLegendLabels}"/>
-                        </sf:SfCartesianChart.Legend>
+                        <sfc:SfCalendar.MonthView>
+                            <sfc:CalendarMonthView
+                                Background="Transparent"
+                                FirstDayOfWeek="Monday"
+                                CellTemplate="{StaticResource DietCellSelector}">
+                                <sfc:CalendarMonthView.HeaderView>
+                                    <sfc:CalendarMonthHeaderView
+                                        Background="Transparent"
+                                        TextStyle="{StaticResource WaCalendarWeekdayText}"/>
+                                </sfc:CalendarMonthView.HeaderView>
+                            </sfc:CalendarMonthView>
+                        </sfc:SfCalendar.MonthView>
 
-                        <sf:SfCartesianChart.XAxes>
-                            <sf:DateTimeAxis
-                                Minimum="{Binding From}"
-                                Maximum="{Binding To}"
-                                Interval="{Binding Interval}"
-                                IntervalType="{Binding IntervalType}"
-                                PlotOffsetStart="16"
-                                PlotOffsetEnd="16"
-                                LabelStyle="{StaticResource WaChartDateLabels}"
-                                MajorGridLineStyle="{StaticResource WaChartGridLine}"
-                                AxisLineStyle="{StaticResource WaChartAxisLine}"
-                                MajorTickStyle="{StaticResource WaChartTicks}"/>
-                        </sf:SfCartesianChart.XAxes>
-
-                        <!-- Only the colors matter, so the y-axis is a fixed 0 to 1 and hidden -->
-                        <sf:SfCartesianChart.YAxes>
-                            <sf:NumericalAxis
-                                IsVisible="False"
-                                Minimum="0" Maximum="1" Interval="1"
-                                ShowMajorGridLines="False"/>
-                        </sf:SfCartesianChart.YAxes>
-
-                        <sf:StackingColumnSeries
-                            ItemsSource="{Binding OkDays}"
-                            XBindingPath="Timestamp"
-                            YBindingPath="Value"
-                            Width="0.9"
-                            Fill="{StaticResource wa-color-diet-ok}"
-                            Label="{x:Static AppResources.diet_rating_ok}"/>
-
-                        <sf:StackingColumnSeries
-                            ItemsSource="{Binding AverageDays}"
-                            XBindingPath="Timestamp"
-                            YBindingPath="Value"
-                            Width="0.9"
-                            Fill="{StaticResource wa-color-diet-average}"
-                            Label="{x:Static AppResources.diet_rating_average}"/>
-
-                        <sf:StackingColumnSeries
-                            ItemsSource="{Binding BadDays}"
-                            XBindingPath="Timestamp"
-                            YBindingPath="Value"
-                            Width="0.9"
-                            Fill="{StaticResource wa-color-diet-bad}"
-                            Label="{x:Static AppResources.diet_rating_bad}"/>
-
-                    </sf:SfCartesianChart>
-
+                    </sfc:SfCalendar>
                 </Border>
 
                 <BasicButton

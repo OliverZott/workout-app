@@ -1,6 +1,5 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
-using Syncfusion.Maui.Toolkit.Charts;
 using System.Collections.ObjectModel;
 
 namespace workout_app.PageModels;
@@ -11,42 +10,29 @@ public partial class DietChartPageModel : ObservableObject
     private readonly ILogger<DietChartPageModel> logger;
     private List<DietData> entries = [];
 
-    [ObservableProperty]
-    private RangeType selectedRange = RangeType.Week;
+    // First day of the month shown in the calendar
+    private DateTime shownMonth = new(DateTime.Today.Year, DateTime.Today.Month, 1);
 
-    // x-axis range of the day strip
+    // Rating per day, used to color the calendar cells
     [ObservableProperty]
-    private DateTime from;
+    private IReadOnlyDictionary<DateTime, DietRating> ratings = new Dictionary<DateTime, DietRating>();
 
+    // Number of days per rating in the shown month
     [ObservableProperty]
-    private DateTime to;
-
-    [ObservableProperty]
-    private double interval = 1;
+    private int okCount;
 
     [ObservableProperty]
-    private DateTimeIntervalType intervalType = DateTimeIntervalType.Days;
-
-    // One column per rated day; the rating decides which series (and so which color) the day belongs to
-    [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(OkCount))]
-    private List<DietDayPoint> okDays = [];
+    private int averageCount;
 
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(AverageCount))]
-    private List<DietDayPoint> averageDays = [];
+    private int badCount;
 
-    [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(BadCount))]
-    private List<DietDayPoint> badDays = [];
-
-    public int OkCount => OkDays.Count;
-    public int AverageCount => AverageDays.Count;
-    public int BadCount => BadDays.Count;
-
-    // Entry list below the chart, newest first
+    // Entries of the shown month, newest first
     [ObservableProperty]
     private ObservableCollection<DietData> visibleEntries = [];
+
+    // Days after today can't be rated yet
+    public DateTime Today => DateTime.Today;
 
     public DietChartPageModel(DatabaseService databaseService, ILogger<DietChartPageModel> logger)
     {
@@ -54,45 +40,13 @@ public partial class DietChartPageModel : ObservableObject
         this.logger = logger;
     }
 
-    partial void OnSelectedRangeChanged(RangeType value) => _ = LoadAsync();
-
-    [RelayCommand]
-    private void SelectRange(string range)
-    {
-        if (Enum.TryParse(range, out RangeType selected))
-            SelectedRange = selected;
-    }
-
+    // All entries are loaded at once (one per day), so swiping to another month needs no reload
     public async Task LoadAsync()
     {
         try
         {
-            var today = DateTime.Today;
-            var rangeFrom = SelectedRange switch
-            {
-                RangeType.Week  => today.AddDays(-6),
-                RangeType.Month => today.AddMonths(-1).AddDays(1),
-                // Starts on the 1st, so the monthly labels fall on the 1st
-                _               => new DateTime(today.Year, today.Month, 1).AddMonths(-5)
-            };
-            var rangeTo = today.AddDays(1);
-
-            var loaded = await databaseService.GetDietAsync(rangeFrom, rangeTo);
-
-            From = rangeFrom;
-            To = rangeTo;
-
-            // Grid line / label interval: daily for a week, weekly for a month, monthly for half a year
-            (IntervalType, Interval) = SelectedRange switch
-            {
-                RangeType.Week  => (DateTimeIntervalType.Days, 1d),
-                RangeType.Month => (DateTimeIntervalType.Days, 7d),
-                _               => (DateTimeIntervalType.Months, 1d)
-            };
-
-            entries = loaded;
-            UpdateChart();
-            VisibleEntries = new ObservableCollection<DietData>(entries.OrderByDescending(e => e.Timestamp));
+            entries = await databaseService.GetDietAsync(DateTime.MinValue, DateTime.MaxValue);
+            UpdateRatings();
         }
         catch (Exception ex)
         {
@@ -100,11 +54,39 @@ public partial class DietChartPageModel : ObservableObject
         }
     }
 
-    private void UpdateChart()
+    // Called when the calendar is swiped to another month
+    public void ShowMonth(DateTime month)
     {
-        OkDays = DietDayPoint.ForRating(entries, DietRating.Ok);
-        AverageDays = DietDayPoint.ForRating(entries, DietRating.Average);
-        BadDays = DietDayPoint.ForRating(entries, DietRating.Bad);
+        shownMonth = new DateTime(month.Year, month.Month, 1);
+        UpdateMonth();
+    }
+
+    // Opens the entry of the tapped day, or an empty form if the day has none yet
+    public async Task OpenDayAsync(DateTime day)
+    {
+        if (day.Date > DateTime.Today) return;
+
+        await Shell.Current.GoToAsync(nameof(Pages.DietInsertPage), new Dictionary<string, object> { ["Date"] = day.Date });
+    }
+
+    private void UpdateRatings()
+    {
+        Ratings = entries
+            .DistinctBy(e => e.Timestamp.Date)
+            .ToDictionary(e => e.Timestamp.Date, e => e.Rating);
+        UpdateMonth();
+    }
+
+    private void UpdateMonth()
+    {
+        var monthEntries = entries
+            .Where(e => e.Timestamp.Year == shownMonth.Year && e.Timestamp.Month == shownMonth.Month)
+            .ToList();
+
+        OkCount = monthEntries.Count(e => e.Rating == DietRating.Ok);
+        AverageCount = monthEntries.Count(e => e.Rating == DietRating.Average);
+        BadCount = monthEntries.Count(e => e.Rating == DietRating.Bad);
+        VisibleEntries = new ObservableCollection<DietData>(monthEntries.OrderByDescending(e => e.Timestamp));
     }
 
     [RelayCommand]
@@ -127,10 +109,9 @@ public partial class DietChartPageModel : ObservableObject
             return;
         }
 
-        // Remove locally so the list keeps its scroll position, then rebuild the chart
+        // Remove locally, then recolor the calendar and rebuild counters and list
         entries.Remove(entry);
-        VisibleEntries.Remove(entry);
-        UpdateChart();
+        UpdateRatings();
     }
 
     [RelayCommand]
@@ -140,8 +121,5 @@ public partial class DietChartPageModel : ObservableObject
     }
 
     [RelayCommand]
-    private async Task EditDiet(DietData entry)
-    {
-        await Shell.Current.GoToAsync(nameof(Pages.DietInsertPage), new Dictionary<string, object> { ["Entry"] = entry });
-    }
+    private Task EditDiet(DietData entry) => OpenDayAsync(entry.Timestamp);
 }

@@ -2,7 +2,8 @@
 <ResourceDictionary
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-    xmlns:sf="clr-namespace:Syncfusion.Maui.Toolkit.Charts;assembly=Syncfusion.Maui.Toolkit">
+    xmlns:sf="clr-namespace:Syncfusion.Maui.Toolkit.Charts;assembly=Syncfusion.Maui.Toolkit"
+    xmlns:sfc="clr-namespace:Syncfusion.Maui.Toolkit.Calendar;assembly=Syncfusion.Maui.Toolkit">
 
     <sf:ChartAxisLabelStyle x:Key="WaChartAxisLabels"
         FontSize="11"
@@ -26,6 +27,14 @@
         LabelFormat="dd.MM"
         FontSize="11"
         TextColor="Transparent"/>
+
+    <sfc:CalendarTextStyle x:Key="WaCalendarHeaderText"
+        FontSize="16"
+        FontAttributes="Bold"
+        TextColor="{AppThemeBinding Light={StaticResource Black}, Dark={StaticResource wa-dark-text}}"/>
+    <sfc:CalendarTextStyle x:Key="WaCalendarWeekdayText"
+        FontSize="12"
+        TextColor="{AppThemeBinding Light={StaticResource Gray500}, Dark={StaticResource wa-dark-muted}}"/>
 
     <!-- Custom Border Styling -->
     <CornerRadius x:Key="DefaultCornerRadius">24</CornerRadius>

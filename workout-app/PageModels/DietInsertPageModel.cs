@@ -30,10 +30,10 @@ public partial class DietInsertPageModel : ObservableObject, IQueryAttributable
 
     public void ApplyQueryAttributes(IDictionary<string, object> query)
     {
-        if (!query.TryGetValue("Entry", out var value) || value is not DietData entry) return;
+        if (!query.TryGetValue("Date", out var value) || value is not DateTime date) return;
 
         // Changing the date loads the entry of that day
-        DateTimePicker.SelectedDate = entry.Timestamp.Date;
+        DateTimePicker.SelectedDate = date;
     }
 
     private void OnDateTimePickerChanged(object? sender, PropertyChangedEventArgs e)
