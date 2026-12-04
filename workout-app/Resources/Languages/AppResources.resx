@@ -472,4 +472,31 @@ Gaps (>1.5×): {7}</value>
   <data name="range_half_year" xml:space="preserve">
     <value>6 Months</value>
   </data>
+  <data name="diet" xml:space="preserve">
+    <value>Diet</value>
+  </data>
+  <data name="diet_entries" xml:space="preserve">
+    <value>Entries</value>
+  </data>
+  <data name="diet_insert_title" xml:space="preserve">
+    <value>Add diet entry</value>
+  </data>
+  <data name="diet_notes" xml:space="preserve">
+    <value>What did you eat?</value>
+  </data>
+  <data name="diet_notes_placeholder" xml:space="preserve">
+    <value>e.g. oatmeal, salad, pasta ...</value>
+  </data>
+  <data name="diet_rating" xml:space="preserve">
+    <value>Rating</value>
+  </data>
+  <data name="diet_rating_ok" xml:space="preserve">
+    <value>Ok</value>
+  </data>
+  <data name="diet_rating_average" xml:space="preserve">
+    <value>Average</value>
+  </data>
+  <data name="diet_rating_bad" xml:space="preserve">
+    <value>Bad</value>
+  </data>
 </root>

@@ -9,7 +9,7 @@
     <ScrollView>
         <Grid
             ColumnDefinitions="*, *"
-            RowDefinitions="Auto, Auto, Auto"
+            RowDefinitions="Auto, Auto, Auto, Auto"
             Margin="20"
             RowSpacing="30"
             ColumnSpacing="10">
@@ -50,6 +50,12 @@
                 TileText="{x:Static AppResources.overview}"
                 ImageSource="overview"
                 TapCommand="{Binding NavigateToOverviewCommand}"/>
+
+            <MainTile
+                Grid.Row="3"
+                TileText="{x:Static AppResources.diet}"
+                ImageSource="diet"
+                TapCommand="{Binding NavigateToDietCommand}"/>
 
         </Grid>
     </ScrollView>

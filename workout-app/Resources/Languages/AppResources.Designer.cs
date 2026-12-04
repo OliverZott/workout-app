@@ -295,6 +295,87 @@ namespace workout_app.Resources.Languages {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Diet.
+        /// </summary>
+        internal static string diet {
+            get {
+                return ResourceManager.GetString("diet", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Entries.
+        /// </summary>
+        internal static string diet_entries {
+            get {
+                return ResourceManager.GetString("diet_entries", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Add diet entry.
+        /// </summary>
+        internal static string diet_insert_title {
+            get {
+                return ResourceManager.GetString("diet_insert_title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to What did you eat?.
+        /// </summary>
+        internal static string diet_notes {
+            get {
+                return ResourceManager.GetString("diet_notes", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to e.g. oatmeal, salad, pasta ....
+        /// </summary>
+        internal static string diet_notes_placeholder {
+            get {
+                return ResourceManager.GetString("diet_notes_placeholder", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Rating.
+        /// </summary>
+        internal static string diet_rating {
+            get {
+                return ResourceManager.GetString("diet_rating", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Average.
+        /// </summary>
+        internal static string diet_rating_average {
+            get {
+                return ResourceManager.GetString("diet_rating_average", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Bad.
+        /// </summary>
+        internal static string diet_rating_bad {
+            get {
+                return ResourceManager.GetString("diet_rating_bad", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Ok.
+        /// </summary>
+        internal static string diet_rating_ok {
+            get {
+                return ResourceManager.GetString("diet_rating_ok", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Deleting failed.
         /// </summary>
         internal static string displayalert_delete_failed {
@@ -547,14 +628,7 @@ namespace workout_app.Resources.Languages {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Samples: {0}
-        ///Duration: {1:F3} s
-        ///Rate: {2:F2} Hz
-        ///Interval Ø: {3:F3} ms
-        ///SD: {4:F3} ms
-        ///Min: {5:F3} ms
-        ///Max: {6:F3} ms
-        ///Gaps (&gt;1.5×): {7}.
+        ///   Looks up a localized string similar to Samples: {0} Duration: {1:F3} s Rate: {2:F2} Hz Interval Ø: {3:F3} ms SD: {4:F3} ms Min: {5:F3} ms Max: {6:F3} ms Gaps (&gt;1.5×): {7}.
         /// </summary>
         internal static string motion_stats {
             get {
@@ -723,22 +797,22 @@ namespace workout_app.Resources.Languages {
                 return ResourceManager.GetString("settings_appearance", resourceCulture);
             }
         }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Dark mode.
-        /// </summary>
-        internal static string settings_dark_mode {
-            get {
-                return ResourceManager.GetString("settings_dark_mode", resourceCulture);
-            }
-        }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Daily at.
         /// </summary>
         internal static string settings_daily_at {
             get {
                 return ResourceManager.GetString("settings_daily_at", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Dark mode.
+        /// </summary>
+        internal static string settings_dark_mode {
+            get {
+                return ResourceManager.GetString("settings_dark_mode", resourceCulture);
             }
         }
         

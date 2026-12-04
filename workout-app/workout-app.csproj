@@ -52,6 +52,7 @@
         <MauiImage Update="Resources\Images\weight.svg" BaseSize="48,48" />
         <MauiImage Update="Resources\Images\bloodpressure.svg" BaseSize="48,48" />
         <MauiImage Update="Resources\Images\activity.svg" BaseSize="48,48" />
+        <MauiImage Update="Resources\Images\diet.svg" BaseSize="48,48" />
         <MauiImage Update="Resources\Images\medication.svg" BaseSize="48,45" />
         <MauiImage Update="Resources\Images\calendar.svg" BaseSize="50,50" />
 

@@ -64,6 +64,25 @@ public class DatabaseService
             .OrderBy(x => x.Timestamp)
             .ToListAsync();
 
+    public Task<int> AddDietAsync(DietData entry) =>
+        Db.InsertAsync(entry);
+
+    public Task<List<DietData>> GetDietAsync(DateTime from, DateTime to) =>
+        Db.Table<DietData>()
+            .Where(x => x.Timestamp >= from && x.Timestamp < to)
+            .OrderBy(x => x.Timestamp)
+            .ToListAsync();
+
+    // There is one entry per day, so this returns the entry to edit (or null if the day has none yet)
+    public async Task<DietData?> GetDietForDayAsync(DateTime day)
+    {
+        var from = day.Date;
+        var to = from.AddDays(1);
+        return await Db.Table<DietData>()
+            .Where(x => x.Timestamp >= from && x.Timestamp < to)
+            .FirstOrDefaultAsync();
+    }
+
     public Task<int> AddMedicationAsync(MedicationData entry) =>
         Db.InsertAsync(entry);
 
@@ -114,6 +133,7 @@ public class DatabaseService
         await Db.CreateTableAsync<WeightData>();
         await Db.CreateTableAsync<BloodPressureData>();
         await Db.CreateTableAsync<ActivityData>();
+        await Db.CreateTableAsync<DietData>();
         // Not seeded: an empty plan is a valid state and must stay empty after the user deletes everything
         await Db.CreateTableAsync<MedicationData>();
     }

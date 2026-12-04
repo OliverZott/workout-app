@@ -103,7 +103,7 @@
                             Fill="{AppThemeBinding Light=Grey, Dark={StaticResource wa-dark-accent}}"
                             ShowMarkers="True">
                             <sf:LineSeries.MarkerSettings>
-                                <sf:ChartMarkerSettings Width="5" Height="5"/>
+                                <sf:ChartMarkerSettings Width="4" Height="4"/>
                             </sf:LineSeries.MarkerSettings>
                         </sf:LineSeries>
                     </sf:SfCartesianChart>
@@ -149,7 +149,7 @@
                             Label="{x:Static AppResources.systolic}"
                             ShowMarkers="True">
                             <sf:LineSeries.MarkerSettings>
-                                <sf:ChartMarkerSettings Width="5" Height="5"/>
+                                <sf:ChartMarkerSettings Width="4" Height="4"/>
                             </sf:LineSeries.MarkerSettings>
                         </sf:LineSeries>
                         <sf:LineSeries
@@ -160,7 +160,7 @@
                             Label="{x:Static AppResources.diastolic}"
                             ShowMarkers="True">
                             <sf:LineSeries.MarkerSettings>
-                                <sf:ChartMarkerSettings Width="5" Height="5"/>
+                                <sf:ChartMarkerSettings Width="4" Height="4"/>
                             </sf:LineSeries.MarkerSettings>
                         </sf:LineSeries>
                         <sf:LineSeries
@@ -171,7 +171,7 @@
                             Label="{x:Static AppResources.heartrate}"
                             ShowMarkers="True">
                             <sf:LineSeries.MarkerSettings>
-                                <sf:ChartMarkerSettings Width="5" Height="5"/>
+                                <sf:ChartMarkerSettings Width="4" Height="4"/>
                             </sf:LineSeries.MarkerSettings>
                         </sf:LineSeries>
                     </sf:SfCartesianChart>

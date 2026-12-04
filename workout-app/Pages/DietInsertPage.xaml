@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/maui/global"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="workout_app.Pages.DietInsertPage"
+             x:DataType="DietInsertPageModel"
+             HideSoftInputOnTapped="True"
+             Title="{x:Static AppResources.diet_insert_title}">
+
+    <ScrollView>
+        <VerticalStackLayout Spacing="16" Padding="20">
+
+            <!-- Date Picker Control (one entry per day, so no time) -->
+            <DateTimePicker
+                ShowTimePicker="False"
+                SelectedDate="{Binding DateTimePicker.SelectedDate}"
+                SelectedTime="{Binding DateTimePicker.SelectedTime}"
+                SelectedDateDisplay="{Binding DateTimePicker.SelectedDateDisplay}"
+                SelectedTimeDisplay="{Binding DateTimePicker.SelectedTimeDisplay}"/>
+
+            <!-- Rating -->
+            <Border Padding="16">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="{x:Static AppResources.diet_rating}" Style="{StaticResource WaSectionLabelStyle}"/>
+
+                    <Grid ColumnDefinitions="*,*,*" ColumnSpacing="8">
+
+                        <Button
+                            Grid.Column="0"
+                            Style="{StaticResource WaRangeButtonStyle}"
+                            Text="{x:Static AppResources.diet_rating_ok}"
+                            Command="{Binding SelectRatingCommand}"
+                            CommandParameter="{x:Static DietRating.Ok}">
+                            <Button.Triggers>
+                                <DataTrigger TargetType="Button" Binding="{Binding SelectedRating}" Value="{x:Static DietRating.Ok}">
+                                    <Setter Property="BackgroundColor" Value="{StaticResource wa-color-diet-ok}"/>
+                                    <Setter Property="TextColor" Value="{StaticResource wa-color-diet-text}"/>
+                                </DataTrigger>
+                            </Button.Triggers>
+                        </Button>
+
+                        <Button
+                            Grid.Column="1"
+                            Style="{StaticResource WaRangeButtonStyle}"
+                            Text="{x:Static AppResources.diet_rating_average}"
+                            Command="{Binding SelectRatingCommand}"
+                            CommandParameter="{x:Static DietRating.Average}">
+                            <Button.Triggers>
+                                <DataTrigger TargetType="Button" Binding="{Binding SelectedRating}" Value="{x:Static DietRating.Average}">
+                                    <Setter Property="BackgroundColor" Value="{StaticResource wa-color-diet-average}"/>
+                                    <Setter Property="TextColor" Value="{StaticResource wa-color-diet-text}"/>
+                                </DataTrigger>
+                            </Button.Triggers>
+                        </Button>
+
+                        <Button
+                            Grid.Column="2"
+                            Style="{StaticResource WaRangeButtonStyle}"
+                            Text="{x:Static AppResources.diet_rating_bad}"
+                            Command="{Binding SelectRatingCommand}"
+                            CommandParameter="{x:Static DietRating.Bad}">
+                            <Button.Triggers>
+                                <DataTrigger TargetType="Button" Binding="{Binding SelectedRating}" Value="{x:Static DietRating.Bad}">
+                                    <Setter Property="BackgroundColor" Value="{StaticResource wa-color-diet-bad}"/>
+                                    <Setter Property="TextColor" Value="{StaticResource wa-color-diet-text}"/>
+                                </DataTrigger>
+                            </Button.Triggers>
+                        </Button>
+
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Notes -->
+            <Border Padding="16">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="{x:Static AppResources.diet_notes}" Style="{StaticResource WaSectionLabelStyle}"/>
+
+                    <Border Style="{StaticResource WaCompactInputBorderStyle}"
+                            HeightRequest="180">
+                        <Editor Style="{StaticResource WaCompactEditorStyle}"
+                                Text="{Binding Notes, Mode=TwoWay}"
+                                Placeholder="{x:Static AppResources.diet_notes_placeholder}"
+                                Margin="8,4"/>
+                    </Border>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Save Button -->
+            <BasicButton
+                Text="{x:Static AppResources.button_save}"
+                Command="{Binding SaveDietCommand}"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

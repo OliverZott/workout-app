@@ -30,6 +30,12 @@
     <Color x:Key="wa-color-heartrate">#FF9800</Color>
     <Color x:Key="wa-color-heartrate-faded">#80FF9800</Color>
 
+    <Color x:Key="wa-color-diet-ok">#4CAF50</Color>
+    <Color x:Key="wa-color-diet-average">#FFB300</Color>
+    <Color x:Key="wa-color-diet-bad">#EF5350</Color>
+    <!-- Text on a selected rating button (readable on all three colors) -->
+    <Color x:Key="wa-color-diet-text">#1F1F1F</Color>
+
     <Color x:Key="Primary">#512BD4</Color>
     <Color x:Key="PrimaryDark">#ac99ea</Color>
     <Color x:Key="PrimaryDarkText">#242424</Color>

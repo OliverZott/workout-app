@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/maui/global"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:sf="clr-namespace:Syncfusion.Maui.Toolkit.Charts;assembly=Syncfusion.Maui.Toolkit"
+             x:Class="workout_app.Pages.DietChartPage"
+             x:Name="Page"
+             x:DataType="DietChartPageModel"
+             Title="{x:Static AppResources.diet}">
+
+    <CollectionView ItemsSource="{Binding VisibleEntries}">
+
+        <CollectionView.Header>
+            <VerticalStackLayout Padding="20,10" Spacing="10">
+
+                <!-- Time Range Selection -->
+                <DateRangeSelector
+                    SelectedRange="{Binding SelectedRange}"
+                    RangeSelectedCommand="{Binding SelectRangeCommand}"
+                    FirstRangeText="{x:Static AppResources.range_week}"
+                    SecondRangeText="{x:Static AppResources.range_month}"
+                    ThirdRangeText="{x:Static AppResources.range_half_year}"
+                    FirstRangeValue="Week"
+                    SecondRangeValue="Month"
+                    ThirdRangeValue="HalfYear"/>
+
+                <!-- Summary: number of days per rating -->
+                <Grid ColumnDefinitions="*, *, *" ColumnSpacing="10">
+
+                    <Border>
+                        <VerticalStackLayout VerticalOptions="Center" Margin="10">
+                            <Label Text="{x:Static AppResources.diet_rating_ok}" Style="{StaticResource WaUnitLabelStyle}" HorizontalOptions="Center"/>
+                            <Label Text="{Binding OkCount}" Style="{StaticResource WaTitleLabelStyle}" HorizontalOptions="Center"/>
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <Border Grid.Column="1">
+                        <VerticalStackLayout VerticalOptions="Center" Margin="10">
+                            <Label Text="{x:Static AppResources.diet_rating_average}" Style="{StaticResource WaUnitLabelStyle}" HorizontalOptions="Center"/>
+                            <Label Text="{Binding AverageCount}" Style="{StaticResource WaTitleLabelStyle}" HorizontalOptions="Center"/>
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <Border Grid.Column="2">
+                        <VerticalStackLayout VerticalOptions="Center" Margin="10">
+                            <Label Text="{x:Static AppResources.diet_rating_bad}" Style="{StaticResource WaUnitLabelStyle}" HorizontalOptions="Center"/>
+                            <Label Text="{Binding BadCount}" Style="{StaticResource WaTitleLabelStyle}" HorizontalOptions="Center"/>
+                        </VerticalStackLayout>
+                    </Border>
+
+                </Grid>
+
+                <!-- Day strip: one column per rated day, colored by rating -->
+                <Border Padding="16,12" HeightRequest="170">
+
+                    <sf:SfCartesianChart>
+
+                        <sf:SfCartesianChart.Legend>
+                            <sf:ChartLegend Placement="Top" LabelStyle="{StaticResource WaChartLegendLabels}"/>
+                        </sf:SfCartesianChart.Legend>
+
+                        <sf:SfCartesianChart.XAxes>
+                            <sf:DateTimeAxis
+                                Minimum="{Binding From}"
+                                Maximum="{Binding To}"
+                                Interval="{Binding Interval}"
+                                IntervalType="{Binding IntervalType}"
+                                PlotOffsetStart="16"
+                                PlotOffsetEnd="16"
+                                LabelStyle="{StaticResource WaChartDateLabels}"
+                                MajorGridLineStyle="{StaticResource WaChartGridLine}"
+                                AxisLineStyle="{StaticResource WaChartAxisLine}"
+                                MajorTickStyle="{StaticResource WaChartTicks}"/>
+                        </sf:SfCartesianChart.XAxes>
+
+                        <!-- Only the colors matter, so the y-axis is a fixed 0 to 1 and hidden -->
+                        <sf:SfCartesianChart.YAxes>
+                            <sf:NumericalAxis
+                                IsVisible="False"
+                                Minimum="0" Maximum="1" Interval="1"
+                                ShowMajorGridLines="False"/>
+                        </sf:SfCartesianChart.YAxes>
+
+                        <sf:StackingColumnSeries
+                            ItemsSource="{Binding OkDays}"
+                            XBindingPath="Timestamp"
+                            YBindingPath="Value"
+                            Width="0.9"
+                            Fill="{StaticResource wa-color-diet-ok}"
+                            Label="{x:Static AppResources.diet_rating_ok}"/>
+
+                        <sf:StackingColumnSeries
+                            ItemsSource="{Binding AverageDays}"
+                            XBindingPath="Timestamp"
+                            YBindingPath="Value"
+                            Width="0.9"
+                            Fill="{StaticResource wa-color-diet-average}"
+                            Label="{x:Static AppResources.diet_rating_average}"/>
+
+                        <sf:StackingColumnSeries
+                            ItemsSource="{Binding BadDays}"
+                            XBindingPath="Timestamp"
+                            YBindingPath="Value"
+                            Width="0.9"
+                            Fill="{StaticResource wa-color-diet-bad}"
+                            Label="{x:Static AppResources.diet_rating_bad}"/>
+
+                    </sf:SfCartesianChart>
+
+                </Border>
+
+                <BasicButton
+                    Text="{x:Static AppResources.button_value_insert}"
+                    Command="{Binding GoToInsertDietCommand}"/>
+
+                <Label Text="{x:Static AppResources.diet_entries}" Style="{StaticResource WaTitleLabelStyle}"/>
+
+            </VerticalStackLayout>
+        </CollectionView.Header>
+
+        <CollectionView.ItemTemplate>
+            <DataTemplate x:DataType="DietData">
+                <!-- Wrapper keeps the border shadow from being clipped -->
+                <VerticalStackLayout Padding="20,0,20,12">
+                    <SwipeView>
+                        <SwipeView.RightItems>
+                            <SwipeItems Mode="Reveal" SwipeBehaviorOnInvoked="Close">
+                                <DeleteSwipeItem
+                                    Command="{Binding ViewModel.DeleteDietCommand, Source={x:Reference Page}, x:DataType=DietChartPage}"
+                                    CommandParameter="{Binding .}"/>
+                            </SwipeItems>
+                        </SwipeView.RightItems>
+
+                        <Border Padding="12">
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer
+                                    Command="{Binding ViewModel.EditDietCommand, Source={x:Reference Page}, x:DataType=DietChartPage}"
+                                    CommandParameter="{Binding .}"/>
+                            </Border.GestureRecognizers>
+
+                            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
+
+                                <!-- Rating color -->
+                                <BoxView
+                                    WidthRequest="6"
+                                    CornerRadius="3">
+                                    <BoxView.Triggers>
+                                        <DataTrigger TargetType="BoxView" Binding="{Binding Rating}" Value="{x:Static DietRating.Ok}">
+                                            <Setter Property="BackgroundColor" Value="{StaticResource wa-color-diet-ok}"/>
+                                        </DataTrigger>
+                                        <DataTrigger TargetType="BoxView" Binding="{Binding Rating}" Value="{x:Static DietRating.Average}">
+                                            <Setter Property="BackgroundColor" Value="{StaticResource wa-color-diet-average}"/>
+                                        </DataTrigger>
+                                        <DataTrigger TargetType="BoxView" Binding="{Binding Rating}" Value="{x:Static DietRating.Bad}">
+                                            <Setter Property="BackgroundColor" Value="{StaticResource wa-color-diet-bad}"/>
+                                        </DataTrigger>
+                                    </BoxView.Triggers>
+                                </BoxView>
+
+                                <VerticalStackLayout Grid.Column="1" Spacing="2">
+                                    <Label
+                                        Text="{Binding Timestamp, StringFormat='{}{0:dd.MM.yyyy}'}"
+                                        FontAttributes="Bold"/>
+                                    <Label
+                                        Text="{Binding RatingText}"
+                                        TextColor="{AppThemeBinding Light={StaticResource Gray500}, Dark={StaticResource wa-dark-muted}}"/>
+                                    <Label
+                                        Margin="0,6,0,0"
+                                        Text="{Binding Notes}"
+                                        FontAttributes="Italic"
+                                        MaxLines="3"
+                                        LineBreakMode="TailTruncation"
+                                        IsVisible="{Binding HasNotes}"/>
+                                </VerticalStackLayout>
+
+                            </Grid>
+                        </Border>
+                    </SwipeView>
+                </VerticalStackLayout>
+            </DataTemplate>
+        </CollectionView.ItemTemplate>
+
+        <CollectionView.Footer>
+            <VerticalStackLayout Padding="0,8,0,32"/>
+        </CollectionView.Footer>
+    </CollectionView>
+
+</ContentPage>

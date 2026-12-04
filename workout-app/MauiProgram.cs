@@ -70,6 +70,8 @@ public static class MauiProgram
         builder.Services.AddTransientWithShellRoute<BloodPressureInsertPage, BloodPressureInsertPageModel>(nameof(BloodPressureInsertPage));
         builder.Services.AddTransientWithShellRoute<ActivityChartPage, ActivityChartPageModel>(nameof(ActivityChartPage));
         builder.Services.AddTransientWithShellRoute<ActivityInsertPage, ActivityInsertPageModel>(nameof(ActivityInsertPage));
+        builder.Services.AddTransientWithShellRoute<DietChartPage, DietChartPageModel>(nameof(DietChartPage));
+        builder.Services.AddTransientWithShellRoute<DietInsertPage, DietInsertPageModel>(nameof(DietInsertPage));
         builder.Services.AddTransientWithShellRoute<MotionSensorPage, MotionSensorPageModel>(nameof(MotionSensorPage));
         builder.Services.AddTransientWithShellRoute<MedicationPage, MedicationPageModel>(nameof(MedicationPage));
         builder.Services.AddTransientWithShellRoute<OverviewPage, OverviewPageModel>(nameof(OverviewPage));

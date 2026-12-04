@@ -141,6 +141,16 @@ public partial class SettingsPageModel : ObservableObject
             await File.WriteAllTextAsync(medPath, medCsv.ToString());
             filesToShare.Add(new ShareFile(medPath, "text/csv"));
 
+            // Diet (one row per day, notes are free text and may contain commas or line breaks, so they are quoted)
+            var diet = await _db.GetDietAsync(DateTime.MinValue, DateTime.MaxValue);
+            var dietCsv = new StringBuilder();
+            dietCsv.AppendLine("Id,Date,Rating,Notes");
+            foreach (var d in diet)
+                dietCsv.AppendLine($"{d.Id},{d.Timestamp:yyyy-MM-dd},{d.Rating},{Quote(d.Notes)}");
+            var dietPath = Path.Combine(folder, "diet.csv");
+            await File.WriteAllTextAsync(dietPath, dietCsv.ToString());
+            filesToShare.Add(new ShareFile(dietPath, "text/csv"));
+
             await Share.Default.RequestAsync(new ShareMultipleFilesRequest
             {
                 Title = AppResources.share_export_workout_data_title,

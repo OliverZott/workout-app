@@ -17,6 +17,10 @@
         Stroke="{AppThemeBinding Light={StaticResource Gray300}, Dark={StaticResource wa-dark-divider}}"
         StrokeWidth="1"/>
     <sf:ChartAxisTickStyle x:Key="WaChartTicks" TickSize="0"/>
+    <sf:ChartAxisLabelStyle x:Key="WaChartDateLabels"
+        LabelFormat="dd.MM"
+        FontSize="11"
+        TextColor="{AppThemeBinding Light={StaticResource Gray500}, Dark={StaticResource wa-dark-muted}}"/>
 
     <!-- Custom Border Styling -->
     <CornerRadius x:Key="DefaultCornerRadius">24</CornerRadius>
