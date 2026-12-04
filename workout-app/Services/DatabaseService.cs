@@ -74,14 +74,8 @@ public class DatabaseService
             .ToListAsync();
 
     // There is one entry per day, so this returns the entry to edit (or null if the day has none yet)
-    public async Task<DietData?> GetDietForDayAsync(DateTime day)
-    {
-        var from = day.Date;
-        var to = from.AddDays(1);
-        return await Db.Table<DietData>()
-            .Where(x => x.Timestamp >= from && x.Timestamp < to)
-            .FirstOrDefaultAsync();
-    }
+    public Task<DietData> GetDietForDayAsync(DateTime day) =>
+        Db.Table<DietData>().Where(x => x.Timestamp == day.Date).FirstOrDefaultAsync();
 
     public Task<int> AddMedicationAsync(MedicationData entry) =>
         Db.InsertAsync(entry);

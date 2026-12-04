@@ -11,7 +11,6 @@ public partial class DietInsertPageModel : ObservableObject, IQueryAttributable
 
     // The entry already saved for the selected day; saving then updates it instead of adding a second one
     private DietData? existingEntry;
-    private bool initialLoadDone;
 
     public DateTimePickerModel DateTimePicker { get; } = new();
 
@@ -26,6 +25,7 @@ public partial class DietInsertPageModel : ObservableObject, IQueryAttributable
         this.databaseService = databaseService;
         this.logger = logger;
         DateTimePicker.PropertyChanged += OnDateTimePickerChanged;
+        _ = LoadDayAsync();
     }
 
     public void ApplyQueryAttributes(IDictionary<string, object> query)
@@ -34,14 +34,6 @@ public partial class DietInsertPageModel : ObservableObject, IQueryAttributable
 
         // Changing the date loads the entry of that day
         DateTimePicker.SelectedDate = entry.Timestamp.Date;
-    }
-
-    public async Task OnAppearingAsync()
-    {
-        if (initialLoadDone) return;
-
-        initialLoadDone = true;
-        await LoadDayAsync();
     }
 
     private void OnDateTimePickerChanged(object? sender, PropertyChangedEventArgs e)

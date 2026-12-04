@@ -6,14 +6,9 @@
              x:DataType="OverviewPageModel"
              Title="{x:Static AppResources.overview}">
 
-    <!-- All three charts share From/To on an identically configured DateTimeAxis and use the same LabelExtent
+    <!-- All charts share From/To on an identically configured DateTimeAxis and use the same LabelExtent
          on the y-axis, so their plot areas line up and the same date sits at the same x position.
-         The top two only make their date labels transparent: a hidden axis would change the layout. -->
-    <ContentPage.Resources>
-        <sf:ChartAxisLabelStyle x:Key="DateLabels" LabelFormat="dd.MM" FontSize="11"
-            TextColor="{AppThemeBinding Light={StaticResource Gray500}, Dark={StaticResource wa-dark-muted}}"/>
-        <sf:ChartAxisLabelStyle x:Key="HiddenDateLabels" LabelFormat="dd.MM" FontSize="11" TextColor="Transparent"/>
-    </ContentPage.Resources>
+         All but the bottom one only make their date labels transparent: a hidden axis would change the layout. -->
 
     <ScrollView>
         <VerticalStackLayout Padding="20,10" Spacing="10">
@@ -41,7 +36,7 @@
                                 IntervalType="{Binding IntervalType}"
                                 PlotOffsetStart="16"
                                 PlotOffsetEnd="16"
-                                LabelStyle="{StaticResource HiddenDateLabels}"
+                                LabelStyle="{StaticResource WaChartHiddenDateLabels}"
                                 MajorGridLineStyle="{StaticResource WaChartGridLine}"
                                 AxisLineStyle="{StaticResource WaChartAxisLine}"
                                 MajorTickStyle="{StaticResource WaChartTicks}"/>
@@ -68,6 +63,58 @@
                 </VerticalStackLayout>
             </Border>
 
+            <!-- Diet (stacking series share one slot per day, so the columns stay full width like the activity ones) -->
+            <Border Padding="16,12">
+                <VerticalStackLayout Spacing="4">
+                    <Label Text="{x:Static AppResources.diet}" Style="{StaticResource WaSectionLabelStyle}"/>
+                    <sf:SfCartesianChart HeightRequest="75">
+                        <sf:SfCartesianChart.XAxes>
+                            <sf:DateTimeAxis
+                                Minimum="{Binding From}"
+                                Maximum="{Binding To}"
+                                Interval="{Binding Interval}"
+                                IntervalType="{Binding IntervalType}"
+                                PlotOffsetStart="16"
+                                PlotOffsetEnd="16"
+                                LabelStyle="{StaticResource WaChartHiddenDateLabels}"
+                                MajorGridLineStyle="{StaticResource WaChartGridLine}"
+                                AxisLineStyle="{StaticResource WaChartAxisLine}"
+                                MajorTickStyle="{StaticResource WaChartTicks}"/>
+                        </sf:SfCartesianChart.XAxes>
+                        <!-- Labels are transparent: the axis only reserves the same label width as the other charts -->
+                        <sf:SfCartesianChart.YAxes>
+                            <sf:NumericalAxis LabelExtent="40"
+                                Minimum="0" Maximum="1" Interval="1"
+                                ShowMajorGridLines="False"
+                                AxisLineStyle="{StaticResource WaChartAxisLine}"
+                                MajorTickStyle="{StaticResource WaChartTicks}">
+                                <sf:NumericalAxis.LabelStyle>
+                                    <sf:ChartAxisLabelStyle TextColor="Transparent"/>
+                                </sf:NumericalAxis.LabelStyle>
+                            </sf:NumericalAxis>
+                        </sf:SfCartesianChart.YAxes>
+                        <sf:StackingColumnSeries
+                            ItemsSource="{Binding OkDietDays}"
+                            XBindingPath="Timestamp"
+                            YBindingPath="Value"
+                            Width="1"
+                            Fill="{StaticResource wa-color-diet-ok}"/>
+                        <sf:StackingColumnSeries
+                            ItemsSource="{Binding AverageDietDays}"
+                            XBindingPath="Timestamp"
+                            YBindingPath="Value"
+                            Width="1"
+                            Fill="{StaticResource wa-color-diet-average}"/>
+                        <sf:StackingColumnSeries
+                            ItemsSource="{Binding BadDietDays}"
+                            XBindingPath="Timestamp"
+                            YBindingPath="Value"
+                            Width="1"
+                            Fill="{StaticResource wa-color-diet-bad}"/>
+                    </sf:SfCartesianChart>
+                </VerticalStackLayout>
+            </Border>
+
             <!-- Weight -->
             <Border Padding="16,12">
                 <VerticalStackLayout Spacing="4">
@@ -81,7 +128,7 @@
                                 IntervalType="{Binding IntervalType}"
                                 PlotOffsetStart="16"
                                 PlotOffsetEnd="16"
-                                LabelStyle="{StaticResource HiddenDateLabels}"
+                                LabelStyle="{StaticResource WaChartHiddenDateLabels}"
                                 MajorGridLineStyle="{StaticResource WaChartGridLine}"
                                 AxisLineStyle="{StaticResource WaChartAxisLine}"
                                 MajorTickStyle="{StaticResource WaChartTicks}"/>
@@ -110,7 +157,7 @@
                 </VerticalStackLayout>
             </Border>
 
-            <!-- Blood pressure + pulse (only this one shows the dates, they apply to all three) -->
+            <!-- Blood pressure + pulse (only this one shows the dates, they apply to all charts) -->
             <Border Padding="16,12">
                 <VerticalStackLayout Spacing="4">
                     <Label Text="{x:Static AppResources.bloodpressure}" Style="{StaticResource WaSectionLabelStyle}"/>
@@ -126,7 +173,7 @@
                                 IntervalType="{Binding IntervalType}"
                                 PlotOffsetStart="16"
                                 PlotOffsetEnd="16"
-                                LabelStyle="{StaticResource DateLabels}"
+                                LabelStyle="{StaticResource WaChartDateLabels}"
                                 MajorGridLineStyle="{StaticResource WaChartGridLine}"
                                 AxisLineStyle="{StaticResource WaChartAxisLine}"
                                 MajorTickStyle="{StaticResource WaChartTicks}"/>

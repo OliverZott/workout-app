@@ -13,9 +13,7 @@
             <DateTimePicker
                 ShowTimePicker="False"
                 SelectedDate="{Binding DateTimePicker.SelectedDate}"
-                SelectedTime="{Binding DateTimePicker.SelectedTime}"
-                SelectedDateDisplay="{Binding DateTimePicker.SelectedDateDisplay}"
-                SelectedTimeDisplay="{Binding DateTimePicker.SelectedTimeDisplay}"/>
+                SelectedDateDisplay="{Binding DateTimePicker.SelectedDateDisplay}"/>
 
             <!-- Rating -->
             <Border Padding="16">

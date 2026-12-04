@@ -12,7 +12,7 @@ public partial class OverviewPageModel : ObservableObject
     [ObservableProperty]
     private RangeType selectedRange = RangeType.Month;
 
-    // Shared x-axis range, so the same date lines up in all three charts
+    // Shared x-axis range, so the same date lines up in all charts
     [ObservableProperty]
     private DateTime from;
 
@@ -28,6 +28,16 @@ public partial class OverviewPageModel : ObservableObject
     // One entry per day with any activity (constant height, only whether the day was active matters)
     [ObservableProperty]
     private List<ActivityData> activeDays = [];
+
+    // One column per rated day, split by rating so each series has its own color
+    [ObservableProperty]
+    private List<DietDayPoint> okDietDays = [];
+
+    [ObservableProperty]
+    private List<DietDayPoint> averageDietDays = [];
+
+    [ObservableProperty]
+    private List<DietDayPoint> badDietDays = [];
 
     [ObservableProperty]
     private List<WeightData> weights = [];
@@ -77,13 +87,15 @@ public partial class OverviewPageModel : ObservableObject
             var to = today.AddDays(1);
 
             var activities = await databaseService.GetActivitiesAsync(from, to);
+            var diet = await databaseService.GetDietAsync(from, to);
             var weights = await databaseService.GetWeightsAsync(from, to);
             var bloodPressures = await databaseService.GetCardioAsync(from, to);
 
-            // "Max" spans from the earliest to the latest entry of any of the three
+            // "Max" spans from the earliest to the latest entry of any chart
             if (SelectedRange == RangeType.Max)
             {
                 var timestamps = activities.Select(a => a.Timestamp)
+                    .Concat(diet.Select(d => d.Timestamp))
                     .Concat(weights.Select(w => w.Timestamp))
                     .Concat(bloodPressures.Select(b => b.Timestamp))
                     .DefaultIfEmpty(today)
@@ -117,6 +129,10 @@ public partial class OverviewPageModel : ObservableObject
                 .Distinct()
                 .Select(day => new ActivityData { Timestamp = day.AddHours(12), Duration = 1 })
                 .ToList();
+
+            OkDietDays = DietDayPoint.ForRating(diet, DietRating.Ok);
+            AverageDietDays = DietDayPoint.ForRating(diet, DietRating.Average);
+            BadDietDays = DietDayPoint.ForRating(diet, DietRating.Bad);
 
             Weights = weights;
             // Rounded to the axis interval (1 kg / 20 mmHg), so the labels are whole steps

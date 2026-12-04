@@ -100,18 +100,11 @@ public partial class DietChartPageModel : ObservableObject
         }
     }
 
-    // Placed at noon so each column is centered within its day
-    private List<DietDayPoint> ToDayPoints(DietRating rating) =>
-        entries
-            .Where(e => e.Rating == rating)
-            .Select(e => new DietDayPoint { Timestamp = e.Timestamp.Date.AddHours(12) })
-            .ToList();
-
     private void UpdateChart()
     {
-        OkDays = ToDayPoints(DietRating.Ok);
-        AverageDays = ToDayPoints(DietRating.Average);
-        BadDays = ToDayPoints(DietRating.Bad);
+        OkDays = DietDayPoint.ForRating(entries, DietRating.Ok);
+        AverageDays = DietDayPoint.ForRating(entries, DietRating.Average);
+        BadDays = DietDayPoint.ForRating(entries, DietRating.Bad);
     }
 
     [RelayCommand]

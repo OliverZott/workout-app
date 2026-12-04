@@ -7,12 +7,4 @@ public partial class DietInsertPage : ContentPage
         InitializeComponent();
         BindingContext = viewModel;
     }
-
-    protected override async void OnAppearing()
-    {
-        base.OnAppearing();
-
-        if (BindingContext is DietInsertPageModel vm)
-            await vm.OnAppearingAsync();
-    }
 }

@@ -21,6 +21,11 @@
         LabelFormat="dd.MM"
         FontSize="11"
         TextColor="{AppThemeBinding Light={StaticResource Gray500}, Dark={StaticResource wa-dark-muted}}"/>
+    <!-- Same size as WaChartDateLabels but invisible: keeps the plot area aligned with a chart below that shows the dates -->
+    <sf:ChartAxisLabelStyle x:Key="WaChartHiddenDateLabels"
+        LabelFormat="dd.MM"
+        FontSize="11"
+        TextColor="Transparent"/>
 
     <!-- Custom Border Styling -->
     <CornerRadius x:Key="DefaultCornerRadius">24</CornerRadius>
