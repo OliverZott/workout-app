@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+	<!-- wa-dark-accent, used for the buttons in native dialogs (date/time picker) -->
+	<color name="colorPrimary">#9BC3F6</color>
+</resources>
