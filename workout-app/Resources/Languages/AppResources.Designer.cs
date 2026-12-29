@@ -520,7 +520,7 @@ namespace workout_app.Resources.Languages {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Columns: fasting, morning, noon, evening, night – number of units per intake. Tap the circle to pause a medication you only take when needed; paused ones get no reminders..
+        ///   Looks up a localized string similar to Columns: morning, noon, evening – number of units per intake, half units like 0.5 are possible. Tap the circle to pause a medication you only take when needed; paused ones get no reminders..
         /// </summary>
         internal static string medication_hint {
             get {
@@ -547,29 +547,11 @@ namespace workout_app.Resources.Languages {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Fasting.
-        /// </summary>
-        internal static string medication_slot_fasting {
-            get {
-                return ResourceManager.GetString("medication_slot_fasting", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Morning.
         /// </summary>
         internal static string medication_slot_morning {
             get {
                 return ResourceManager.GetString("medication_slot_morning", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Night.
-        /// </summary>
-        internal static string medication_slot_night {
-            get {
-                return ResourceManager.GetString("medication_slot_night", resourceCulture);
             }
         }
         

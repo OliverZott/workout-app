@@ -134,9 +134,9 @@ public partial class SettingsPageModel : ObservableObject
             static string Quote(string s) => $"\"{s.Replace("\"", "\"\"")}\"";
             var medications = await _db.GetMedicationsAsync();
             var medCsv = new StringBuilder();
-            medCsv.AppendLine("Id,Name,Dosage,Fasting,Morning,Noon,Evening,Night,IsInactive");
+            medCsv.AppendLine("Id,Name,Dosage,Morning,Noon,Evening,IsInactive");
             foreach (var m in medications)
-                medCsv.AppendLine($"{m.Id},{Quote(m.Name)},{Quote(m.Dosage)},{m.Fasting},{m.Morning},{m.Noon},{m.Evening},{m.Night},{m.IsInactive}");
+                medCsv.AppendLine(FormattableString.Invariant($"{m.Id},{Quote(m.Name)},{Quote(m.Dosage)},{m.Morning},{m.Noon},{m.Evening},{m.IsInactive}"));
             var medPath = Path.Combine(folder, "medication.csv");
             await File.WriteAllTextAsync(medPath, medCsv.ToString());
             filesToShare.Add(new ShareFile(medPath, "text/csv"));

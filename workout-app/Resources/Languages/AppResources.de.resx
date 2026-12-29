@@ -415,9 +415,6 @@ Lücken (>1.5×): {7}</value>
   <data name="medication_dose_placeholder" xml:space="preserve">
     <value>z.B. 5 mg</value>
   </data>
-  <data name="medication_slot_fasting" xml:space="preserve">
-    <value>Nüchtern</value>
-  </data>
   <data name="medication_slot_morning" xml:space="preserve">
     <value>Morgens</value>
   </data>
@@ -427,11 +424,8 @@ Lücken (>1.5×): {7}</value>
   <data name="medication_slot_evening" xml:space="preserve">
     <value>Abends</value>
   </data>
-  <data name="medication_slot_night" xml:space="preserve">
-    <value>Nachts</value>
-  </data>
   <data name="medication_hint" xml:space="preserve">
-    <value>Spalten: nüchtern, morgens, mittags, abends, nachts – Anzahl Einheiten pro Einnahme. Tippe auf den Kreis, um ein Medikament zu pausieren, das du nur bei Bedarf nimmst; pausierte bekommen keine Erinnerungen.</value>
+    <value>Spalten: morgens, mittags, abends – Anzahl Einheiten pro Einnahme, auch halbe wie 0,5. Tippe auf den Kreis, um ein Medikament zu pausieren, das du nur bei Bedarf nimmst; pausierte bekommen keine Erinnerungen.</value>
   </data>
   <data name="button_edit" xml:space="preserve">
     <value>Bearbeiten</value>

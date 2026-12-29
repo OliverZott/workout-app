@@ -9,15 +9,17 @@ public class MedicationReminderService(DatabaseService database, ILogger<Medicat
 {
     private const string EnabledKey = "IsMedicationReminderEnabled";
 
-    // Fixed intake times for now. "Fasting" is only an intake hint and therefore has no reminder of its own.
+    // Fixed intake times for now.
     // IDs must not collide with the workout reminder (1337).
-    private static readonly (int Id, Func<string> Name, TimeSpan Time, Func<MedicationData, int> Dose)[] Slots =
+    private static readonly (int Id, Func<string> Name, TimeSpan Time, Func<MedicationData, double> Dose)[] Slots =
     [
         (101, () => AppResources.medication_slot_morning, new TimeSpan(8, 0, 0), m => m.Morning),
         (102, () => AppResources.medication_slot_noon, new TimeSpan(12, 0, 0), m => m.Noon),
         (103, () => AppResources.medication_slot_evening, new TimeSpan(18, 0, 0), m => m.Evening),
-        (104, () => AppResources.medication_slot_night, new TimeSpan(20, 0, 0), m => m.Night),
     ];
+
+    // Former night slot: still cancelled, because its daily notification may be scheduled from an older app version
+    private const int RemovedNightSlotId = 104;
 
     public bool IsEnabled
     {
@@ -35,6 +37,7 @@ public class MedicationReminderService(DatabaseService database, ILogger<Medicat
 
             foreach (var slot in Slots)
                 LocalNotificationCenter.Current.Cancel(slot.Id);
+            LocalNotificationCenter.Current.Cancel(RemovedNightSlotId);
 
             if (!IsEnabled)
                 return;
@@ -43,7 +46,7 @@ public class MedicationReminderService(DatabaseService database, ILogger<Medicat
             {
                 var lines = plan
                     .Where(m => !m.IsInactive && slot.Dose(m) > 0)
-                    .Select(m => $"{slot.Dose(m)}× {m.Name} {m.Dosage}".Trim())
+                    .Select(m => $"{slot.Dose(m):0.##}× {m.Name} {m.Dosage}".Trim())
                     .ToList();
 
                 if (lines.Count == 0)
