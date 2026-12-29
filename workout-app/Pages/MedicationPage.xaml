@@ -20,12 +20,12 @@
                     <VisualStateGroup x:Name="CommonStates">
                         <VisualState x:Name="Normal">
                             <VisualState.Setters>
-                                <Setter Property="BackgroundColor" Value="{StaticResource wa-color-input}"/>
+                                <Setter Property="BackgroundColor" Value="{AppThemeBinding Light={StaticResource wa-color-input}, Dark={StaticResource wa-dark-input}}"/>
                             </VisualState.Setters>
                         </VisualState>
                         <VisualState x:Name="Disabled">
                             <VisualState.Setters>
-                                <Setter Property="TextColor" Value="{StaticResource Gray600}"/>
+                                <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource Gray600}, Dark={StaticResource wa-dark-text}}"/>
                                 <Setter Property="BackgroundColor" Value="Transparent"/>
                             </VisualState.Setters>
                         </VisualState>
